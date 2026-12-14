@@ -1,4 +1,5 @@
-{
+<strategist/luk-pullback-variant
+
   "trials": [
     {
       "file": "stock_luk_pullback_volume.py",
@@ -38,3 +39,6 @@
   ],
   "lessons": []
 }
+
+{"trials": [], "lessons": []}
+ main
