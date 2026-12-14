@@ -1,6 +1,6 @@
 SYMBOLS = ["SPY", "QQQ", "IWM", "XLF", "XLK", "XLE", "XLV", "XLY"]
 START = "2016-01-01"
-HOLDOUT_MONTHS = 6          # untouched final window, used once per candidate
+HOLDOUT_MONTHS = 9          # untouched final window, used once per candidate
 LLM_CUTOFF = "2026-05-18"   # example only: use your model's real date plus margin
 COST_BPS = 5                # per unit of turnover (fees + slippage)
 N_FOLDS = 5
