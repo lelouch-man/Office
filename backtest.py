@@ -6,7 +6,7 @@ SAFE = {n: getattr(builtins, n) for n in
         "abs min max len range sum float int bool round zip enumerate list dict tuple set sorted any all isinstance".split()}
 BAD_NAMES = {"open", "eval", "exec", "compile", "getattr", "setattr", "globals", "locals", "input", "__import__"}
 
-def compile_signal(code):
+def _check(code):
     if "shift(-" in code.replace(" ", ""):
         raise ValueError("negative shift")
     for n in ast.walk(ast.parse(code)):
@@ -16,9 +16,28 @@ def compile_signal(code):
             raise ValueError("dunder access")
         if isinstance(n, ast.Name) and n.id in BAD_NAMES:
             raise ValueError(f"banned name {n.id}")
+
+def compile_strategy(code):
+    _check(code)
     ns = {"np": np, "pd": pd, "__builtins__": SAFE}
     exec(code, ns)
-    return ns["signal"]
+    return ns
+
+def compile_signal(code):
+    return compile_strategy(code)["signal"]
+
+def causal_check_strategy(ns, df, rs, n=6):
+    for name in ("entry", "stop", "trail"):
+        fn = ns[name]
+        full = fn(df, rs).reindex(df.index)
+        for t in np.linspace(len(df) // 2, len(df) - 1, n).astype(int):
+            part = fn(df.iloc[:t], rs.iloc[:t]).reindex(df.index[:t])
+            a, b = part.iloc[-1], full.iloc[t - 1]
+            if pd.isna(a) and pd.isna(b):
+                continue
+            if pd.isna(a) != pd.isna(b) or abs(float(a) - float(b)) > 1e-9:
+                return False
+    return True
 
 def causal_check(fn, df, n=8):
     full = fn(df).reindex(df.index).fillna(0).astype(float)
