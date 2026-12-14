@@ -1,1 +1,40 @@
-{"trials": [], "lessons": []}
+{
+  "trials": [
+    {
+      "file": "stock_minervini_sepa_rs85_ema21.py",
+      "hash": "4d66642a7e",
+      "passed": false,
+      "stage": "research_gate",
+      "sharpe": 0.51,
+      "sr_daily": 0.03191757735354731,
+      "max_dd": -0.014,
+      "fold_sharpes": [
+        0.0,
+        -0.44,
+        1.36,
+        0.33,
+        -1.32
+      ],
+      "dsr": 0.804,
+      "trades": 4,
+      "expectancy_R": 2.26,
+      "win_rate": 0.5,
+      "profit_factor": 6.9,
+      "null_p": 0.0,
+      "yearly": {
+        "2016": 0.0,
+        "2017": 0.0,
+        "2018": 0.0,
+        "2019": -0.002,
+        "2020": 0.076,
+        "2021": 0.0,
+        "2022": 0.0,
+        "2023": -0.0,
+        "2024": 0.0,
+        "2025": -0.003,
+        "2026": -0.005
+      }
+    }
+  ],
+  "lessons": []
+}
